@@ -1,5 +1,6 @@
 use crate::elements::footer::Footer;
 use crate::elements::header::{Header, MobileBar};
+use crate::elements::holidays::HolidayDates;
 use crate::elements::modal::Modal;
 use crate::error_template::{AppError, ErrorTemplate};
 use crate::pages::about::About;
@@ -44,27 +45,7 @@ pub fn App() -> impl IntoView {
     // Provides context that manages stylesheets, titles, meta tags, etc.
     provide_meta_context();
 
-    let content = || {
-        view! {
-            <ul class="text-lg text-mousse">
-                <li class="mb-2">
-                    <span class="font-bold">
-                        "Lundi 23 Décembre 16h à 19h et mardi 24 Décembre 11h à 14h :"
-                    </span>
-                    " ouvert uniquement pour les commandes de menus de Noël à emporter faites sur réservations."
-                </li>
-                <li class="mb-2">
-                    <span class="font-bold">"Mercredi 25 Décembre :"</span>
-                    " fermé."
-                </li>
-                <li class="mb-2">
-                    <span class="font-bold">"Jeudi 26 à samedi 28 Décembre :"</span>
-                    " OUVERT aux horaires habituels."
-                </li>
-                <li>"Fermeture du 29 Décembre au 6 Janvier pour vacances d'hiver."</li>
-            </ul>
-        }
-    };
+    let content = || view! { <HolidayDates class="text-lg text-mousse" /> };
 
     view! {
         // sets the document title
@@ -84,7 +65,7 @@ pub fn App() -> impl IntoView {
             <Header />
             {announcement_enabled().then(|| view! {
                 <Modal
-                    title="Dates d'ouverture du Gopal pour les fêtes".to_string()
+                    title="Horaires des fêtes de fin d’année".to_string()
                     content
                 />
             })}
