@@ -1,5 +1,6 @@
 use crate::data::contact::get_contact_info;
 use crate::data::menu::get_formules;
+use crate::elements::holidays::HolidayNotice;
 use crate::elements::video::Video;
 use crate::pages::menu::{MenuLine, Swash};
 use leptos::prelude::*;
@@ -167,6 +168,7 @@ pub fn Home() -> impl IntoView {
                                 }
                             }).collect_view()}
                         </ul>
+                        <HolidayNotice class="mt-4" />
                         <a class="btn btn-piment mt-4 self-start" href="/reservation">"Réservation"</a>
                     </div>
                     <div class="relative min-h-[22rem] min-w-0 flex-[1_1_32rem] border-[1.5px] border-encre bg-kraft lg:min-h-[32.5rem]">

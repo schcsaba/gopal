@@ -2,6 +2,7 @@ use crate::data::noel::{
     get_buches, get_noel_courses, Buche, Dish, BUCHES_URL, BUCHE_FROM_PRICE, BUCHE_SIZES,
     ORDER_DEADLINE, PHONE, PHONE_DISPLAY, PICKUP, PRICE, SHOP_URL,
 };
+use crate::elements::holidays::HolidayNotice;
 use crate::pages::menu::{MenuLine, Swash};
 use leptos::prelude::*;
 
@@ -74,8 +75,8 @@ pub fn Noel() -> impl IntoView {
                             <Poster
                                 viewer="affiche-buches"
                                 src="/assets/img/buches-noel.webp"
-                                width=1131
-                                height=1600
+                                width=1080
+                                height=1350
                                 alt="L’affiche des bûches de Noël à emporter du Gopal"
                                 tilt="mt-8 rotate-2"
                             />
@@ -171,6 +172,12 @@ pub fn Noel() -> impl IntoView {
                 </div>
             </section>
 
+            <section class="border-t border-ligne bg-papier">
+                <div class="wrap py-14 lg:py-16">
+                    <HolidayNotice class="mx-auto max-w-[46rem]" />
+                </div>
+            </section>
+
             <PosterViewer
                 id="affiche-menu"
                 label="L’affiche du menu de Noël"
@@ -183,8 +190,8 @@ pub fn Noel() -> impl IntoView {
                 id="affiche-buches"
                 label="L’affiche des bûches de Noël"
                 src="/assets/img/buches-noel.webp"
-                width=1131
-                height=1600
+                width=1080
+                height=1350
                 alt="L’affiche des bûches de Noël à emporter du Gopal"
             />
         </main>
@@ -273,7 +280,7 @@ fn PosterViewer(
             </div>
             <div class="flex flex-1 items-start justify-center px-3 pb-6 sm:px-6 lg:-mt-10 lg:items-center">
                 <img
-                    class="block h-auto w-full max-w-[1131px] lg:max-h-[calc(100dvh-3rem)] lg:w-auto"
+                    class="block h-auto w-full max-w-[1080px] lg:max-h-[calc(100dvh-3rem)] lg:w-auto"
                     width=width
                     height=height
                     loading="lazy"

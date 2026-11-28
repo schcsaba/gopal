@@ -1,5 +1,6 @@
 use crate::data::contact::{format_opening_hours_text, get_contact_info};
 use crate::elements::header::MESSENGER;
+use crate::elements::holidays::HolidayNotice;
 use crate::pages::home::MapEmbed;
 use leptos::prelude::*;
 
@@ -38,6 +39,7 @@ pub fn Contact() -> impl IntoView {
                                 }
                             }).collect_view()}
                         </ul>
+                        <HolidayNotice class="mt-6" />
                     </div>
                     <div class="flex flex-col gap-2">
                         <h2 class=heading>"Coordonnées :"</h2>
