@@ -162,8 +162,8 @@ pub fn get_nouvel_an_courses() -> Vec<Course> {
                 },
                 Dish {
                     name: "Hachis Parmentier aux lentilles",
-                    description: "lentilles parfumées et petits légumes, surmontés d’une purée onctueuse",
-                    is_vegan: true,
+                    description: "lentilles parfumées et petits légumes, surmontés d’une purée onctueuse (contient du fromage)",
+                    is_vegan: false,
                 },
                 Dish {
                     name: "Rollatini d’aubergines",
