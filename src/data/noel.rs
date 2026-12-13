@@ -1,5 +1,6 @@
-//! The Christmas take-away menu and bûches. Seasonal: delete this file,
-//! `pages/noel.rs`, the `/noel` route and `NoelBanner` once the season is over.
+//! The holiday take-away offers: the Christmas menu, the bûches and the New
+//! Year's Eve menu. Seasonal: delete this file, `pages/noel.rs`, the `/noel`
+//! route and `NoelBanner` once the season is over.
 
 /// The online shop where the menu and the bûches are ordered and paid for.
 pub const SHOP_URL: &str = "https://gopal.sumupstore.com/";
@@ -23,16 +24,17 @@ pub struct Dish {
     pub is_vegan: bool,
 }
 
+/// A course of a menu: one dish, or several to choose from.
 pub struct Course {
     pub title: &'static str,
-    pub choices: [Dish; 2],
+    pub choices: Vec<Dish>,
 }
 
-pub fn get_noel_courses() -> [Course; 4] {
-    [
+pub fn get_noel_courses() -> Vec<Course> {
+    vec![
         Course {
             title: "Les amuse-bouches",
-            choices: [
+            choices: vec![
                 Dish {
                     name: "Blinis au fromage frais végétal",
                     description: "faumon et aneth",
@@ -47,7 +49,7 @@ pub fn get_noel_courses() -> [Course; 4] {
         },
         Course {
             title: "Les entrées",
-            choices: [
+            choices: vec![
                 Dish {
                     name: "Velouté de Noël",
                     description: "au potimarron rôti et aux châtaignes",
@@ -62,7 +64,7 @@ pub fn get_noel_courses() -> [Course; 4] {
         },
         Course {
             title: "Les plats",
-            choices: [
+            choices: vec![
                 Dish {
                     name: "Rôti de seitan farci",
                     description: "aux champignons, marrons et petits légumes, accompagné de sa sauce gourmande et légumes rôtis",
@@ -77,7 +79,7 @@ pub fn get_noel_courses() -> [Course; 4] {
         },
         Course {
             title: "Les desserts",
-            choices: [
+            choices: vec![
                 Dish {
                     name: "Médovik aux pécans",
                     description: "le célèbre gâteau russe aux fines couches fondantes",
@@ -114,6 +116,74 @@ pub fn get_buches() -> [Buche; 2] {
             description: "Un biscuit moelleux à la coco, un insert crémeux à la mangue et une mousse à la coco et vanille.",
             is_vegan: true,
             url: "https://gopal.sumupstore.com/product/buche-tropicale",
+        },
+    ]
+}
+
+/// The New Year's Eve menu.
+pub const NOUVEL_AN_PRICE: &str = "48 €";
+pub const NOUVEL_AN_DEADLINE: &str = "25 décembre";
+pub const NOUVEL_AN_PICKUP: &str = "jeudi 31 décembre, de 11h00 à 16h00";
+/// The menu's page in the online shop.
+pub const NOUVEL_AN_URL: &str = "https://gopal.sumupstore.com/product/menu-du-31-decembre";
+
+pub fn get_nouvel_an_courses() -> Vec<Course> {
+    vec![
+        Course {
+            title: "Mise en bouche",
+            choices: vec![Dish {
+                name: "Craquelins de papadum",
+                description: "accompagnés de leur duo de dips gourmands : houmous à la betterave rôtie et «\u{a0}La Belle Verte\u{a0}», crème de noix de cajou, menthe fraîche et coriandre",
+                is_vegan: true,
+            }],
+        },
+        Course {
+            title: "Entrée",
+            choices: vec![Dish {
+                name: "Petites spirales feuilletées",
+                description: "à la pomme de terre et au cumin, accompagnées d’un mesclun festif, éclats de grenade fraîche, noix de pécan torréfiées et vinaigrette balsamique",
+                is_vegan: true,
+            }],
+        },
+        Course {
+            title: "Plat au choix",
+            choices: vec![
+                Dish {
+                    name: "Steak de tofu mariné et grillé",
+                    description: "sauce spéciale, accompagné de sa purée de patate douce",
+                    is_vegan: true,
+                },
+                Dish {
+                    name: "Cannellonis vegan",
+                    description: "farcis au seitan et aux petits légumes, nappés d’une sauce Aurore et gratinés au faumage",
+                    is_vegan: true,
+                },
+                Dish {
+                    name: "Hachis Parmentier aux lentilles",
+                    description: "lentilles parfumées et petits légumes, surmontés d’une purée onctueuse",
+                    is_vegan: true,
+                },
+                Dish {
+                    name: "Rollatini d’aubergines",
+                    description: "aubergines panées garnies de ricotta, petits légumes et fines herbes (contient du fromage)",
+                    is_vegan: false,
+                },
+            ],
+        },
+        Course {
+            title: "Dessert au choix",
+            choices: vec![
+                Dish {
+                    name: "Banoffee",
+                    description: "tartelette à la banane et au caramel de coco, chantilly végétale",
+                    is_vegan: true,
+                },
+                Dish {
+                    name: "Tiramisu pistache-framboise",
+                    description: "en verrine",
+                    is_vegan: true,
+                },
+            ],
         },
     ]
 }
