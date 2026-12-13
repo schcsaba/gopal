@@ -80,10 +80,12 @@ test.describe("Les fêtes à emporter", () => {
     }
     await expect(menu).toContainText("Commandes jusqu’au 25 décembre");
     await expect(menu).toContainText("jeudi 31 décembre, de 11h00 à 16h00");
-    // Every dish is vegan except the rollatini
+    // Every dish is vegan except the hachis Parmentier and the rollatini
     const dishes = menu.locator(".grid").first();
-    await expect(dishes.getByText("(végane)")).toHaveCount(7);
-    await expect(dishes.locator("p", { hasText: "Rollatini d’aubergines" }).getByText("(végane)")).toHaveCount(0);
+    await expect(dishes.getByText("(végane)")).toHaveCount(6);
+    for (const dish of ["Hachis Parmentier aux lentilles", "Rollatini d’aubergines"]) {
+      await expect(dishes.locator("p", { hasText: dish }).getByText("(végane)")).toHaveCount(0);
+    }
     await expect(menu.getByRole("link", { name: /Commander le menu du 31/ })).toHaveAttribute(
       "href",
       "https://gopal.sumupstore.com/product/menu-du-31-decembre",
