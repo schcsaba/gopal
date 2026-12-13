@@ -1,5 +1,5 @@
 use crate::data::contact::get_contact_info;
-use crate::data::noel::{PHONE, PHONE_DISPLAY, SHOP_URL};
+use crate::data::noel::{NOUVEL_AN_DEADLINE, NOUVEL_AN_URL, PHONE, PHONE_DISPLAY};
 use crate::elements::nav::Nav;
 use leptos::prelude::*;
 use leptos_router::hooks::use_location;
@@ -49,8 +49,8 @@ fn NoelBanner() -> impl IntoView {
             <span class="wrap flex min-h-12 flex-wrap items-center justify-center gap-x-3 py-2 text-center text-[1.0625rem] lg:text-lg">
                 <span aria-hidden="true" class="text-curcuma-clair">"✦"</span>
                 <span>
-                    <strong class="font-serif text-xl font-medium italic lg:text-[1.375rem]">"Menus de fêtes & bûches à emporter"</strong>
-                    <span class="hidden sm:inline">" · Noël et 31 décembre"</span>
+                    <strong class="font-serif text-xl font-medium italic lg:text-[1.375rem]">"Menu du 31 décembre à emporter"</strong>
+                    <span class="hidden sm:inline">{format!(" · commandes jusqu’au {NOUVEL_AN_DEADLINE}")}</span>
                 </span>
                 <span class="font-semibold underline decoration-curcuma-clair decoration-2 underline-offset-4 group-hover:text-curcuma-clair">
                     "Découvrir" <span aria-hidden="true">"→"</span>
@@ -62,8 +62,9 @@ fn NoelBanner() -> impl IntoView {
 
 /// Call and book buttons kept at the bottom of the screen on phones. On the
 /// reservation page, where booking is already in front of the visitor, the
-/// second button opens Messenger instead; on the Christmas menu page, the
-/// buttons call the number for Christmas orders and open the online shop.
+/// second button opens Messenger instead; on the holiday page, the buttons
+/// call the number for holiday orders and open the New Year's Eve menu in the
+/// shop.
 #[component]
 pub fn MobileBar() -> impl IntoView {
     let contact = get_contact_info();
@@ -82,7 +83,7 @@ pub fn MobileBar() -> impl IntoView {
             </a>
             {if on_noel {
                 view! {
-                    <a href=SHOP_URL class="btn btn-piment min-h-13 flex-1 px-3 text-[1.0625rem] tracking-wide">
+                    <a href=NOUVEL_AN_URL class="btn btn-piment min-h-13 flex-1 px-3 text-[1.0625rem] tracking-wide">
                         "Commander"
                     </a>
                 }.into_any()

@@ -1,22 +1,32 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Les fêtes à emporter", () => {
-  test("banner on other pages leads to the Christmas menu", async ({ page }) => {
+  test("banner on other pages leads to the holiday page", async ({ page }) => {
     await page.goto("http://localhost:3000/menu");
-    await page.click("text=Menus de fêtes & bûches à emporter");
+    await page.click("text=Menu du 31 décembre à emporter");
     await expect(page).toHaveURL("http://localhost:3000/noel");
     await expect(page.locator("h1")).toContainText("Les fêtes à emporter");
     // No banner on its own page
     await expect(page.locator('a[href="/noel"]')).toHaveCount(0);
   });
 
-  test("lists every course and links to the online shop", async ({ page }) => {
+  test("New Year's Eve menu comes first and is the only thing to order", async ({ page }) => {
     await page.goto("http://localhost:3000/noel");
-    for (const course of ["Les amuse-bouches", "Les entrées", "Les plats", "Les desserts"]) {
-      await expect(page.getByRole("heading", { name: course })).toBeVisible();
+    const sections = await page.locator("main > section[id]").evaluateAll((s) => s.map((e) => e.id));
+    expect(sections).toEqual(["nouvel-an", "menu", "buches"]);
+    for (const link of await page.locator("main").getByRole("link", { name: /Commander/ }).all()) {
+      await expect(link).toHaveAttribute("href", "https://gopal.sumupstore.com/product/menu-du-31-decembre");
     }
-    const order = page.getByRole("link", { name: /Commander en ligne/ }).first();
-    await expect(order).toHaveAttribute("href", "https://gopal.sumupstore.com/");
+  });
+
+  test("Christmas menu still shows, with orders finished", async ({ page }) => {
+    await page.goto("http://localhost:3000/noel");
+    const menu = page.locator("#menu");
+    for (const course of ["Les amuse-bouches", "Les entrées", "Les plats", "Les desserts"]) {
+      await expect(menu.getByRole("heading", { name: course })).toBeVisible();
+    }
+    await expect(menu).toContainText("Commandes terminées – retrait le jeudi 24 décembre, de 11h00 à 16h30");
+    await expect(menu.getByRole("link", { name: /Commander/ })).toHaveCount(0);
   });
 
   test("lists both bûches with their price", async ({ page }) => {
@@ -31,18 +41,8 @@ test.describe("Les fêtes à emporter", () => {
     await expect(buches.getByText("8/10 personnes", { exact: true })).toHaveCount(2);
     await expect(buches.locator("article").getByText("(végane)")).toHaveCount(2);
     await expect(buches.getByText(/version sans gluten/)).toBeVisible();
-    await expect(buches.getByRole("link", { name: /Commander une bûche/ })).toHaveAttribute(
-      "href",
-      /gopal\.sumupstore\.com\/produits\?category=/,
-    );
-    await expect(buches.getByRole("link", { name: "Commander la Bûche Ferrero" })).toHaveAttribute(
-      "href",
-      "https://gopal.sumupstore.com/product/buche-ferrero",
-    );
-    await expect(buches.getByRole("link", { name: "Commander la Bûche Tropicale" })).toHaveAttribute(
-      "href",
-      "https://gopal.sumupstore.com/product/buche-tropicale",
-    );
+    await expect(buches).toContainText("Commandes terminées – retrait le jeudi 24 décembre");
+    await expect(buches.getByRole("link", { name: /Commander/ })).toHaveCount(0);
   });
 
   for (const [name, opener] of [
