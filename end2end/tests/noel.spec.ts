@@ -1,11 +1,11 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("Noël à emporter", () => {
+test.describe("Les fêtes à emporter", () => {
   test("banner on other pages leads to the Christmas menu", async ({ page }) => {
     await page.goto("http://localhost:3000/menu");
-    await page.click("text=Menu & bûches de Noël à emporter");
+    await page.click("text=Menus de fêtes & bûches à emporter");
     await expect(page).toHaveURL("http://localhost:3000/noel");
-    await expect(page.locator("h1")).toContainText("Noël à emporter");
+    await expect(page.locator("h1")).toContainText("Les fêtes à emporter");
     // No banner on its own page
     await expect(page.locator('a[href="/noel"]')).toHaveCount(0);
   });
@@ -72,4 +72,21 @@ test.describe("Noël à emporter", () => {
       await expect(notice).toContainText("2 janvier 2027");
     });
   }
+  test("shows the New Year's Eve menu with its own order link", async ({ page }) => {
+    await page.goto("http://localhost:3000/noel");
+    const menu = page.locator("#nouvel-an");
+    for (const course of ["Mise en bouche", "Entrée", "Plat au choix", "Dessert au choix"]) {
+      await expect(menu.getByRole("heading", { name: course })).toBeVisible();
+    }
+    await expect(menu).toContainText("Commandes jusqu’au 25 décembre");
+    await expect(menu).toContainText("jeudi 31 décembre, de 11h00 à 16h00");
+    // Every dish is vegan except the rollatini
+    const dishes = menu.locator(".grid").first();
+    await expect(dishes.getByText("(végane)")).toHaveCount(7);
+    await expect(dishes.locator("p", { hasText: "Rollatini d’aubergines" }).getByText("(végane)")).toHaveCount(0);
+    await expect(menu.getByRole("link", { name: /Commander le menu du 31/ })).toHaveAttribute(
+      "href",
+      "https://gopal.sumupstore.com/product/menu-du-31-decembre",
+    );
+  });
 });
