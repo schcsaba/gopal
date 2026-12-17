@@ -13,6 +13,8 @@ pub const BUCHE_SIZES: [(&str, &str); 2] = [("4/5 personnes", "38 €"), ("8/10 
 /// The smaller size's price, for "dès …".
 pub const BUCHE_FROM_PRICE: &str = BUCHE_SIZES[0].1;
 pub const ORDER_DEADLINE: &str = "16 décembre";
+/// Shown instead of the deadline once Christmas orders have closed.
+pub const NOEL_ORDERS_FINISHED: &str = "Commandes terminées";
 pub const PICKUP: &str = "jeudi 24 décembre, de 11h00 à 16h30";
 /// The number given on the poster and the shop for Christmas orders.
 pub const PHONE: &str = "+33768783285";

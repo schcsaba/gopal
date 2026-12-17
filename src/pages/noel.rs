@@ -1,7 +1,7 @@
 use crate::data::noel::{
-    get_buches, get_noel_courses, get_nouvel_an_courses, Buche, Course, Dish, BUCHES_URL,
-    BUCHE_FROM_PRICE, BUCHE_SIZES, NOUVEL_AN_DEADLINE, NOUVEL_AN_PICKUP, NOUVEL_AN_PRICE,
-    NOUVEL_AN_URL, ORDER_DEADLINE, PHONE, PHONE_DISPLAY, PICKUP, PRICE, SHOP_URL,
+    get_buches, get_noel_courses, get_nouvel_an_courses, Buche, Course, Dish, BUCHE_FROM_PRICE,
+    BUCHE_SIZES, NOEL_ORDERS_FINISHED, NOUVEL_AN_DEADLINE, NOUVEL_AN_PICKUP, NOUVEL_AN_PRICE,
+    NOUVEL_AN_URL, PHONE, PHONE_DISPLAY, PICKUP, PRICE,
 };
 use crate::elements::holidays::HolidayNotice;
 use crate::pages::menu::{MenuLine, Swash};
@@ -37,7 +37,7 @@ pub fn Noel() -> impl IntoView {
                                 <dd>
                                     <span class=price>{PRICE}</span>
                                     <a class=see href="#menu">"Voir le menu"</a>
-                                    <span class=when>"Commandes jusqu’au " {ORDER_DEADLINE} " · retrait le 24 décembre"</span>
+                                    <span class=when>{NOEL_ORDERS_FINISHED} " · retrait le 24 décembre"</span>
                                 </dd>
                             </div>
                             <div class=fact>
@@ -45,7 +45,7 @@ pub fn Noel() -> impl IntoView {
                                 <dd>
                                     <span class=price>"dès " {BUCHE_FROM_PRICE}</span>
                                     <a class=see href="#buches">"Voir les bûches"</a>
-                                    <span class=when>"Commandes jusqu’au " {ORDER_DEADLINE} " · retrait le 24 décembre"</span>
+                                    <span class=when>{NOEL_ORDERS_FINISHED} " · retrait le 24 décembre"</span>
                                 </dd>
                             </div>
                             <div class=fact>
@@ -58,8 +58,8 @@ pub fn Noel() -> impl IntoView {
                             </div>
                         </dl>
                         <div class="flex flex-wrap gap-4 pt-2">
-                            <a class="btn btn-piment" href=SHOP_URL>
-                                "Commander en ligne" <span aria-hidden="true">"→"</span>
+                            <a class="btn btn-piment" href=NOUVEL_AN_URL>
+                                "Commander le menu du 31" <span aria-hidden="true">"→"</span>
                             </a>
                             <a class="btn btn-contour tracking-wide" href=phone_href>
                                 <span class="sr-only">"Appeler le "</span>{PHONE_DISPLAY}
@@ -92,81 +92,8 @@ pub fn Noel() -> impl IntoView {
                 </div>
             </section>
 
-            <section id="menu" aria-labelledby="noel-menu-titre" class="bg-papier">
+            <section id="nouvel-an" aria-labelledby="nouvel-an-titre" class="bg-papier">
                 <div class="wrap pt-2 pb-20 lg:pb-24">
-                    <div class="ardoise on-ardoise flex flex-col gap-10 px-6 py-10 sm:px-12 sm:py-14 lg:gap-14 lg:px-18 lg:pt-18 lg:pb-20">
-                        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-                            <h2 id="noel-menu-titre" class="font-serif text-4xl leading-none font-normal italic sm:text-5xl lg:text-7xl">
-                                "Au menu"
-                            </h2>
-                            <p class="eyebrow text-[0.9375rem] tracking-[0.2em] text-curcuma-clair lg:text-[1.0625rem]">
-                                "Un choix à chaque étape"
-                            </p>
-                        </div>
-                        <div class="grid grid-cols-1 gap-x-18 gap-y-12 lg:grid-cols-2 lg:gap-y-16">
-                            {get_noel_courses().into_iter().map(|course| view! { <CourseBlock course /> }).collect_view()}
-                        </div>
-                        <div class="flex flex-col gap-6 border-t border-craie/25 pt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pt-10">
-                            <div class="flex min-w-0 flex-1 flex-col gap-3">
-                                <MenuLine
-                                    name="Le menu complet, à emporter".to_string()
-                                    price=PRICE.to_string()
-                                    class="font-serif text-2xl leading-tight sm:text-3xl lg:text-[2.375rem]"
-                                    price_class="text-curcuma-clair"
-                                />
-                                <p class="text-lg text-craie-douce">
-                                    <span aria-hidden="true"><Vegan /> " végane · "</span>
-                                    "Tous nos plats sont faits maison."
-                                </p>
-                                <p class="text-lg text-craie">
-                                    "Commandes jusqu’au " <strong>{ORDER_DEADLINE}</strong>
-                                    " · retrait au restaurant, " <strong>{PICKUP}</strong>
-                                </p>
-                            </div>
-                            <a class="btn btn-piment self-start lg:self-auto" href=SHOP_URL>
-                                "Commander en ligne" <span aria-hidden="true">"→"</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="buches" aria-labelledby="buches-titre" class="border-t border-ligne bg-sable">
-                <div class="wrap flex flex-col gap-10 py-20 lg:gap-12 lg:py-24">
-                    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-                        <h2 id="buches-titre" class="font-serif text-5xl leading-none font-normal lg:text-7xl">
-                            "Nos " <em class="text-piment">"bûches"</em> " de Noël"
-                        </h2>
-                        <p class="text-xl text-mousse lg:text-[1.375rem]">
-                            "En deux tailles · à commander avant le " {ORDER_DEADLINE} " · retrait le 24 décembre"
-                        </p>
-                    </div>
-                    <p class="-mt-4 flex items-center gap-3 text-lg text-mousse lg:-mt-6">
-                        <span aria-hidden="true"><Vegan /></span>
-                        "Nos deux bûches sont véganes et existent aussi en version sans gluten, au même prix."
-                    </p>
-                    <ul class="grid grid-cols-1 gap-8 lg:grid-cols-2">
-                        {get_buches().into_iter().map(|buche| view! { <li><BucheCard buche /></li> }).collect_view()}
-                    </ul>
-                    <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
-                        <a class="btn btn-piment" href=BUCHES_URL>
-                            "Commander une bûche" <span aria-hidden="true">"→"</span>
-                        </a>
-                        <a
-                            class="lien text-lg"
-                            href="/assets/img/buches-noel.webp"
-                            data-lightbox-open
-                            aria-controls="affiche-buches"
-                            aria-haspopup="dialog"
-                        >
-                            "Voir l’affiche des bûches"
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <section id="nouvel-an" aria-labelledby="nouvel-an-titre" class="border-t border-ligne bg-papier">
-                <div class="wrap py-20 lg:py-24">
                     <div class="ardoise on-ardoise flex flex-col gap-10 px-6 py-10 sm:px-12 sm:py-14 lg:gap-14 lg:px-18 lg:pt-18 lg:pb-20">
                         <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
                             <h2 id="nouvel-an-titre" class="font-serif text-4xl leading-none font-normal italic sm:text-5xl lg:text-7xl">
@@ -200,6 +127,73 @@ pub fn Noel() -> impl IntoView {
                                 "Commander le menu du 31" <span aria-hidden="true">"→"</span>
                             </a>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="menu" aria-labelledby="noel-menu-titre" class="border-t border-ligne bg-papier">
+                <div class="wrap py-20 lg:py-24">
+                    <div class="ardoise on-ardoise flex flex-col gap-10 px-6 py-10 sm:px-12 sm:py-14 lg:gap-14 lg:px-18 lg:pt-18 lg:pb-20">
+                        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+                            <h2 id="noel-menu-titre" class="font-serif text-4xl leading-none font-normal italic sm:text-5xl lg:text-7xl">
+                                "Au menu"
+                            </h2>
+                            <p class="eyebrow text-[0.9375rem] tracking-[0.2em] text-curcuma-clair lg:text-[1.0625rem]">
+                                "Un choix à chaque étape"
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 gap-x-18 gap-y-12 lg:grid-cols-2 lg:gap-y-16">
+                            {get_noel_courses().into_iter().map(|course| view! { <CourseBlock course /> }).collect_view()}
+                        </div>
+                        <div class="flex flex-col gap-6 border-t border-craie/25 pt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pt-10">
+                            <div class="flex min-w-0 flex-1 flex-col gap-3">
+                                <MenuLine
+                                    name="Le menu complet, à emporter".to_string()
+                                    price=PRICE.to_string()
+                                    class="font-serif text-2xl leading-tight sm:text-3xl lg:text-[2.375rem]"
+                                    price_class="text-curcuma-clair"
+                                />
+                                <p class="text-lg text-craie-douce">
+                                    <span aria-hidden="true"><Vegan /> " végane · "</span>
+                                    "Tous nos plats sont faits maison."
+                                </p>
+                                <p class="text-lg text-craie">
+                                    <strong>{NOEL_ORDERS_FINISHED}</strong>
+                                    " – retrait le " <strong>{PICKUP}</strong>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="buches" aria-labelledby="buches-titre" class="border-t border-ligne bg-sable">
+                <div class="wrap flex flex-col gap-10 py-20 lg:gap-12 lg:py-24">
+                    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+                        <h2 id="buches-titre" class="font-serif text-5xl leading-none font-normal lg:text-7xl">
+                            "Nos " <em class="text-piment">"bûches"</em> " de Noël"
+                        </h2>
+                        <p class="text-xl text-mousse lg:text-[1.375rem]">
+                            "En deux tailles · " <strong>{NOEL_ORDERS_FINISHED}</strong> " – retrait le " {PICKUP}
+                        </p>
+                    </div>
+                    <p class="-mt-4 flex items-center gap-3 text-lg text-mousse lg:-mt-6">
+                        <span aria-hidden="true"><Vegan /></span>
+                        "Nos deux bûches sont véganes et existent aussi en version sans gluten, au même prix."
+                    </p>
+                    <ul class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+                        {get_buches().into_iter().map(|buche| view! { <li><BucheCard buche /></li> }).collect_view()}
+                    </ul>
+                    <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+                        <a
+                            class="lien text-lg"
+                            href="/assets/img/buches-noel.webp"
+                            data-lightbox-open
+                            aria-controls="affiche-buches"
+                            aria-haspopup="dialog"
+                        >
+                            "Voir l’affiche des bûches"
+                        </a>
                     </div>
                 </div>
             </section>
@@ -251,9 +245,6 @@ fn BucheCard(buche: Buche) -> impl IntoView {
                     </li>
                 }).collect_view()}
             </ul>
-            <a class="lien mt-auto self-start pt-2 text-lg font-semibold" href=buche.url>
-                "Commander" <span class="sr-only">{format!(" la {}", buche.name)}</span> <span aria-hidden="true">" →"</span>
-            </a>
         </article>
     }
 }
