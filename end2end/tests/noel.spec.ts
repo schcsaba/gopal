@@ -78,7 +78,7 @@ test.describe("Les fêtes à emporter", () => {
     for (const course of ["Mise en bouche", "Entrée", "Plat au choix", "Dessert au choix"]) {
       await expect(menu.getByRole("heading", { name: course })).toBeVisible();
     }
-    await expect(menu).toContainText("Commandes jusqu’au 26 décembre");
+    await expect(menu).toContainText("Commandes jusqu’au 26 décembre à 23h59");
     await expect(menu).toContainText("jeudi 31 décembre, de 11h00 à 16h00");
     // Every dish is vegan except the hachis Parmentier and the rollatini
     const dishes = menu.locator(".grid").first();
@@ -90,5 +90,14 @@ test.describe("Les fêtes à emporter", () => {
       "href",
       "https://gopal.sumupstore.com/product/menu-du-31-decembre",
     );
+  });
+
+  test("fits the width of a phone", async ({ page }) => {
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 812 });
+      await page.goto("http://localhost:3000/noel");
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    }
   });
 });

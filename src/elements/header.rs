@@ -47,7 +47,7 @@ fn NoelBanner() -> impl IntoView {
     (!on_noel).then(|| view! {
         <a href="/noel" class="group block bg-piment text-creme hover:bg-piment-fonce">
             <span class="wrap flex min-h-12 flex-wrap items-center justify-center gap-x-3 py-2 text-center text-[1.0625rem] lg:text-lg">
-                <span aria-hidden="true" class="text-curcuma-clair">"✦"</span>
+                <span aria-hidden="true" class="text-curcuma-clair sm:max-lg:hidden">"✦"</span>
                 <span>
                     <strong class="font-serif text-xl font-medium italic lg:text-[1.375rem]">"Menu du 31 décembre à emporter"</strong>
                     <span class="hidden sm:inline">{format!(" · commandes jusqu’au {NOUVEL_AN_DEADLINE}")}</span>
