@@ -124,7 +124,7 @@ pub fn get_buches() -> [Buche; 2] {
 
 /// The New Year's Eve menu.
 pub const NOUVEL_AN_PRICE: &str = "48 €";
-pub const NOUVEL_AN_DEADLINE: &str = "25 décembre";
+pub const NOUVEL_AN_DEADLINE: &str = "26 décembre";
 pub const NOUVEL_AN_PICKUP: &str = "jeudi 31 décembre, de 11h00 à 16h00";
 /// The menu's page in the online shop.
 pub const NOUVEL_AN_URL: &str = "https://gopal.sumupstore.com/product/menu-du-31-decembre";

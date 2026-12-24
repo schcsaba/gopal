@@ -78,7 +78,7 @@ test.describe("Les fêtes à emporter", () => {
     for (const course of ["Mise en bouche", "Entrée", "Plat au choix", "Dessert au choix"]) {
       await expect(menu.getByRole("heading", { name: course })).toBeVisible();
     }
-    await expect(menu).toContainText("Commandes jusqu’au 25 décembre");
+    await expect(menu).toContainText("Commandes jusqu’au 26 décembre");
     await expect(menu).toContainText("jeudi 31 décembre, de 11h00 à 16h00");
     // Every dish is vegan except the hachis Parmentier and the rollatini
     const dishes = menu.locator(".grid").first();
