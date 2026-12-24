@@ -59,7 +59,7 @@ pub fn Noel() -> impl IntoView {
                         </dl>
                         <div class="flex flex-wrap gap-4 pt-2">
                             <a class="btn btn-piment" href=NOUVEL_AN_URL>
-                                "Commander le menu du 31" <span aria-hidden="true">"→"</span>
+                                <span>"Commander" <span class="max-sm:sr-only">" le menu du 31"</span></span> <span aria-hidden="true">"→"</span>
                             </a>
                             <a class="btn btn-contour tracking-wide" href=phone_href>
                                 <span class="sr-only">"Appeler le "</span>{PHONE_DISPLAY}
@@ -124,7 +124,7 @@ pub fn Noel() -> impl IntoView {
                                 </p>
                             </div>
                             <a class="btn btn-piment self-start lg:self-auto" href=NOUVEL_AN_URL>
-                                "Commander le menu du 31" <span aria-hidden="true">"→"</span>
+                                <span>"Commander" <span class="max-sm:sr-only">" le menu du 31"</span></span> <span aria-hidden="true">"→"</span>
                             </a>
                         </div>
                     </div>
