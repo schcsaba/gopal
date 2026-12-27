@@ -1,13 +1,13 @@
 use crate::data::noel::{
-    get_nouvel_an_courses, Course, Dish, NOUVEL_AN_DEADLINE, NOUVEL_AN_PICKUP, NOUVEL_AN_PRICE,
-    NOUVEL_AN_URL, PHONE, PHONE_DISPLAY,
+    get_nouvel_an_courses, Course, Dish, NOUVEL_AN_PICKUP, NOUVEL_AN_PRICE, ORDERS_FINISHED, PHONE,
+    PHONE_DISPLAY,
 };
 use crate::elements::holidays::HolidayNotice;
 use crate::pages::menu::{MenuLine, Swash};
 use leptos::prelude::*;
 
-/// The holidays to take away: the New Year's Eve menu, when to order and
-/// collect it, and the way to the shop.
+/// The holidays to take away: the New Year's Eve menu, now that orders have
+/// closed, and when to collect it.
 #[component]
 pub fn Noel() -> impl IntoView {
     let phone_href = format!("tel:{PHONE}");
@@ -36,14 +36,11 @@ pub fn Noel() -> impl IntoView {
                                 <dd>
                                     <span class=price>{NOUVEL_AN_PRICE}</span>
                                     <a class=see href="#nouvel-an">"Voir le menu"</a>
-                                    <span class=when>"Commandes jusqu’au " {NOUVEL_AN_DEADLINE} " · retrait le 31 décembre"</span>
+                                    <span class=when>{ORDERS_FINISHED} " · retrait le 31 décembre"</span>
                                 </dd>
                             </div>
                         </dl>
                         <div class="flex flex-wrap gap-4 pt-2">
-                            <a class="btn btn-piment" href=NOUVEL_AN_URL>
-                                <span>"Commander" <span class="max-sm:sr-only">" le menu du 31"</span></span> <span aria-hidden="true">"→"</span>
-                            </a>
                             <a class="btn btn-contour tracking-wide" href=phone_href>
                                 <span class="sr-only">"Appeler le "</span>{PHONE_DISPLAY}
                             </a>
@@ -80,13 +77,10 @@ pub fn Noel() -> impl IntoView {
                                     "Tous nos plats sont faits maison."
                                 </p>
                                 <p class="text-lg text-craie">
-                                    "Commandes jusqu’au " <strong>{NOUVEL_AN_DEADLINE}</strong>
+                                    <strong>{ORDERS_FINISHED}</strong>
                                     " · retrait au restaurant, " <strong>{NOUVEL_AN_PICKUP}</strong>
                                 </p>
                             </div>
-                            <a class="btn btn-piment self-start lg:self-auto" href=NOUVEL_AN_URL>
-                                <span>"Commander" <span class="max-sm:sr-only">" le menu du 31"</span></span> <span aria-hidden="true">"→"</span>
-                            </a>
                         </div>
                     </div>
                 </div>

@@ -2,10 +2,9 @@
 //! `pages/noel.rs`, the `/noel` route and `NoelBanner` once the season is over.
 
 pub const NOUVEL_AN_PRICE: &str = "48 €";
-pub const NOUVEL_AN_DEADLINE: &str = "27 décembre à 21h00";
+/// Shown now that orders have closed.
+pub const ORDERS_FINISHED: &str = "Commandes terminées";
 pub const NOUVEL_AN_PICKUP: &str = "jeudi 31 décembre, de 11h00 à 16h00";
-/// The menu's page in the online shop.
-pub const NOUVEL_AN_URL: &str = "https://gopal.sumupstore.com/product/menu-du-31-decembre";
 /// The number given in the shop for holiday orders.
 pub const PHONE: &str = "+33768783285";
 pub const PHONE_DISPLAY: &str = "07 68 78 32 85";
