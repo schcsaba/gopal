@@ -1,5 +1,5 @@
 use crate::data::contact::get_contact_info;
-use crate::data::noel::{ORDERS_FINISHED, PHONE, PHONE_DISPLAY};
+use crate::data::noel::{NOUVEL_AN_DEADLINE, NOUVEL_AN_URL, PHONE, PHONE_DISPLAY};
 use crate::elements::nav::Nav;
 use leptos::prelude::*;
 use leptos_router::hooks::use_location;
@@ -51,7 +51,7 @@ fn NoelBanner() -> impl IntoView {
                 <span>
                     <strong class="font-serif text-xl font-medium italic lg:text-[1.375rem]">"Menu du 31 décembre à emporter"</strong>
                     <span class="max-lg:hidden">" · "</span>
-                    <span class="max-lg:block max-sm:text-base">{ORDERS_FINISHED} " · retrait le 31 décembre"</span>
+                    <span class="max-lg:block max-sm:text-base">"Commandes jusqu’au " {NOUVEL_AN_DEADLINE}</span>
                 </span>
                 <span class="max-sm:hidden font-semibold underline decoration-curcuma-clair decoration-2 underline-offset-4 group-hover:text-curcuma-clair">
                     "Découvrir" <span aria-hidden="true">"→"</span>
@@ -63,13 +63,15 @@ fn NoelBanner() -> impl IntoView {
 
 /// Call and book buttons kept at the bottom of the screen on phones. On the
 /// reservation page, where booking is already in front of the visitor, the
-/// second button opens Messenger instead; on the holiday page, the first
-/// button calls the number for holiday orders.
+/// second button opens Messenger instead; on the holiday page, the buttons
+/// call the number for holiday orders and open the New Year's Eve menu in the
+/// shop.
 #[component]
 pub fn MobileBar() -> impl IntoView {
     let contact = get_contact_info();
     let path = use_location().pathname.get_untracked();
-    let (phone, phone_href) = if path == "/noel" {
+    let on_noel = path == "/noel";
+    let (phone, phone_href) = if on_noel {
         (PHONE_DISPLAY.to_string(), format!("tel:{PHONE}"))
     } else {
         (contact.format_phone_for_display(), format!("tel:{}", contact.phone))
@@ -80,7 +82,13 @@ pub fn MobileBar() -> impl IntoView {
             <a href=phone_href class="btn btn-contour min-h-13 flex-1 border-lin px-3 text-[1.0625rem] tracking-normal text-papier normal-case hover:border-curcuma hover:bg-transparent hover:text-curcuma-clair">
                 {phone}
             </a>
-            {if path == "/reservation" {
+            {if on_noel {
+                view! {
+                    <a href=NOUVEL_AN_URL class="btn btn-piment min-h-13 flex-1 px-3 text-[1.0625rem] tracking-wide">
+                        "Commander"
+                    </a>
+                }.into_any()
+            } else if path == "/reservation" {
                 view! {
                     <a href=MESSENGER target="_blank" rel="noreferrer noopener" class="btn btn-piment min-h-13 flex-1 px-3 text-[1.0625rem] tracking-normal normal-case">
                         "Messenger"
