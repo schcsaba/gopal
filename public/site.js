@@ -50,30 +50,6 @@ if (modal) {
   });
 }
 
-// Christmas posters: show one full size over the page instead of leaving it
-// for the bare image. Each link names its viewer in `aria-controls`. The
-// native dialog handles Escape and keeps focus inside; a click anywhere but
-// the poster closes it too.
-for (const link of document.querySelectorAll("[data-lightbox-open]")) {
-  const viewer = document.getElementById(link.getAttribute("aria-controls"));
-  if (!viewer) continue;
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    viewer.showModal();
-    document.documentElement.style.overflow = "hidden";
-  });
-}
-for (const viewer of document.querySelectorAll("[data-lightbox]")) {
-  viewer.addEventListener("click", (event) => {
-    if (event.target.closest("[data-lightbox-close]") || !event.target.closest("img")) {
-      viewer.close();
-    }
-  });
-  viewer.addEventListener("close", () => {
-    document.documentElement.style.overflow = "";
-  });
-}
-
 // Gallery: click an image to expand it to full width, again to shrink it back
 const galleryItems = document.querySelectorAll("[data-gallery-item]");
 for (const item of galleryItems) {
