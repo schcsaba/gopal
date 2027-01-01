@@ -1,8 +1,8 @@
 use leptos::prelude::*;
 
 /// The restaurant's opening days over the 2026 holidays, shown next to the
-/// usual opening hours and on the Noël page. Seasonal: remove it, and its
-/// uses, after 2 January 2027.
+/// usual opening hours on the home and contact pages. Seasonal: remove it, and
+/// its uses, after 2 January 2027.
 #[component]
 pub fn HolidayNotice(#[prop(optional)] class: &'static str) -> impl IntoView {
     view! {
